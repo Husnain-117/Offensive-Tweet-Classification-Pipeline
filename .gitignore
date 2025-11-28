@@ -1,0 +1,78 @@
+# Git ignore file for NLP Competition project
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# PyTorch / Model files
+*.pth
+*.pt
+*.bin
+*.ckpt
+
+# Data files (large datasets)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.json
+data/processed/*.csv
+data/processed/*.pkl
+
+# Keep directory structure
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Model checkpoints (can be large)
+models/checkpoints/*.pth
+models/checkpoints/*.bin
+
+# Logs
+logs/
+*.log
+tensorboard_logs/
+runs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Large files
+*.zip
+*.tar.gz
+*.rar
+
+# API keys and secrets
+.env
+secrets.json
+credentials.json
+
+# Temporary files
+tmp/
+temp/
+*.tmp

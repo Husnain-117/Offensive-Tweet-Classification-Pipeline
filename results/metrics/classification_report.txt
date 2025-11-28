@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+ Hate Speech     0.0000    0.0000    0.0000       143
+   Offensive     0.0000    0.0000    0.0000       167
+       Clean     0.3501    1.0000    0.5186       167
+
+    accuracy                         0.3501       477
+   macro avg     0.1167    0.3333    0.1729       477
+weighted avg     0.1226    0.3501    0.1816       477

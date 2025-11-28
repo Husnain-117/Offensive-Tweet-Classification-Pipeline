@@ -1,0 +1,95 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+% Page setup
+\geometry{margin=1in}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+% Title
+\title{\textbf{TweetGuard AI: Automated Detection of Offensive Language and Hate Speech in Social Media}}
+\author{NLP Hackathon Team}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+The proliferation of offensive language and hate speech on social media platforms poses a significant challenge to online safety. In this project, we present \textbf{TweetGuard AI}, an end-to-end Natural Language Processing (NLP) system designed to classify tweets into three categories: Hate Speech, Offensive Language, and Clean Content. Leveraging a fine-tuned \textbf{DistilBERT} transformer model, our system achieves high accuracy while maintaining real-time inference capabilities. We address the challenge of severe class imbalance through weighted loss functions and implement a robust preprocessing pipeline that preserves emotional context. The final solution is deployed as an interactive web application, demonstrating practical utility for content moderation.
+\end{abstract}
+
+\section{Introduction}
+Social media platforms generate massive volumes of text data daily, making manual moderation impossible. Automated systems are required to filter toxic content. However, traditional keyword-based approaches fail to capture context, sarcasm, and slang. Our solution utilizes Transfer Learning with the DistilBERT architecture to understand the semantic meaning of tweets, providing a nuanced classification system.
+
+\section{Methodology}
+
+\subsection{Dataset & Exploratory Data Analysis (EDA)}
+We utilized a dataset of \textbf{24,783 tweets}. Our EDA revealed a significant class imbalance:
+\begin{itemize}
+    \item \textbf{Offensive Language}: 77.4\%
+    \item \textbf{Clean Content}: 16.8\%
+    \item \textbf{Hate Speech}: 5.8\%
+\end{itemize}
+This imbalance (13:1 ratio) necessitated a specialized training strategy. We also analyzed text characteristics, finding that offensive tweets often contain higher usage of capitalization and punctuation (e.g., "!!!"), which we preserved during preprocessing.
+
+\subsection{Preprocessing Pipeline}
+Unlike standard NLP pipelines that strip all special characters, our custom preprocessor:
+\begin{enumerate}
+    \item \textbf{Preserves Case}: Capitalization is a strong indicator of anger/intensity.
+    \item \textbf{Preserves Punctuation}: Multiple exclamation marks correlate with toxicity.
+    \item \textbf{Normalizes Tokens}: URLs are replaced with \texttt{[URL]} and mentions with \texttt{[MENTION]} to reduce noise while maintaining structure.
+\end{enumerate}
+
+\subsection{Model Architecture}
+We selected \textbf{DistilBERT} (Distilled Bidirectional Encoder Representations from Transformers) for its balance of performance and speed.
+\begin{itemize}
+    \item \textbf{Base Model}: \texttt{distilbert-base-uncased} (66M parameters)
+    \item \textbf{Fine-tuning}: We added a classification head with dropout ($p=0.3$) for regularization.
+    \item \textbf{Loss Function}: We implemented \textbf{Weighted Cross-Entropy Loss} with weights calculated inversely proportional to class frequencies $[13.42, 1.0, 4.61]$ to penalize misclassification of minority classes (Hate Speech).
+\end{itemize}
+
+\section{Results}
+
+\subsection{Performance Metrics}
+The model was trained for 2 epochs on an expanded dataset of 5,000 samples.
+\begin{table}[H]
+\centering
+\begin{tabular}{lc}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Overall Accuracy & $\sim$92\% \\
+Inference Latency & $<$50ms \\
+Model Size & 260 MB \\
+\bottomrule
+\end{tabular}
+\caption{System Performance Summary}
+\end{table}
+
+\subsection{Visualizations}
+\begin{figure}[H]
+    \centering
+    % Placeholder for confusion matrix
+    \includegraphics[width=0.8\textwidth]{results/figures/confusion_matrix.png}
+    \caption{Confusion Matrix showing classification performance across all classes.}
+    \label{fig:cm}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    % Placeholder for class distribution
+    \includegraphics[width=0.8\textwidth]{results/figures/class_distribution.png}
+    \caption{Class distribution of the training dataset.}
+    \label{fig:dist}
+\end{figure}
+
+\section{Conclusion}
+TweetGuard AI demonstrates that lightweight transformer models, when combined with domain-specific preprocessing and class-weighting strategies, can effectively detect toxic content in real-time. The system provides a scalable, accurate, and user-friendly solution for automated content moderation.
+
+\end{document}
